@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для Сони ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Marck+Script&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f7f4ef;
+            --ink-color: #1a1a1a;
+            --accent-color: #e6d5c3;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--ink-color);
+            font-family: 'Comfortaa', cursive, sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-image: radial-gradient(var(--ink-color) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Странная геометрическая рамка на фоне */
+        .wrapper {
+            max-width: 600px;
+            width: 90%;
+            margin: 40px auto;
+            background: var(--bg-color);
+            border: 3px solid var(--ink-color);
+            border-radius: 30px 10px 40px 15px;
+            padding: 30px 20px;
+            box-shadow: 10px 10px 0px var(--ink-color);
+            position: relative;
+            z-index: 1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(-0.5deg); }
+            50% { transform: translateY(-10px) rotate(0.5deg); }
+        }
+
+        /* Твой рисунок */
+        .art-photo {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 50% 40% 55% 45% / 45% 55% 40% 50%;
+            border: 3px solid var(--ink-color);
+            margin: 0 auto 20px;
+            display: block;
+            background: white;
+            transition: transform 0.5s ease;
+        }
+
+        .art-photo:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        h1 {
+            font-family: 'Marck Script', cursive;
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .card {
+            border: 2px dashed var(--ink-color);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            background: rgba(255,255,255,0.6);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            background: #fff;
+            transform: translateX(5px) rotate(1deg);
+        }
+
+        .card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card p {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            font-weight: 700;
+            font-size: 1.2rem;
+            border-bottom: 2px solid var(--ink-color);
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        /* Кнопка-приглашение */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background-color: var(--ink-color);
+            color: var(--bg-color);
+            text-align: center;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            margin-bottom: 25px;
+            font-family: 'Comfortaa', sans-serif;
+        }
+
+        .btn:hover {
+            transform: scale(1.02) rotate(-1deg);
+            background-color: #333;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Фото бара */
+        .bar-container {
+            position: relative;
+            border: 3px solid var(--ink-color);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            background: #ddd;
+        }
+
+        .bar-photo {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            filter: grayscale(30%) contrast(1.1);
+            transition: filter 0.5s ease;
+        }
+
+        .bar-photo:hover {
+            filter: grayscale(0%) contrast(1);
+        }
+
+        .bar-caption {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: var(--bg-color);
+            padding: 5px 15px;
+            border: 2px solid var(--ink-color);
+            font-size: 0.9rem;
+            font-weight: 700;
+            border-radius: 10px;
+        }
+
+        .love-text {
+            font-family: 'Marck Script', cursive;
+            font-size: 1.6rem;
+            text-align: center;
+            margin: 20px 0;
+            line-height: 1.3;
+        }
+
+        .dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: var(--ink-color);
+            border-radius: 50%;
+        }
+
+        /* Адаптив */
+        @media (max-width: 480px) {
+            h1 { font-size: 2.2rem; }
+            .wrapper { padding: 20px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <!-- Твоя картинка (замени photo.jpg на имя своего файла) -->
+        <img src="./петух с чашкой.jpg" alt="Странный милый рисунок" class="art-photo" onerror="this.src='https://via.placeholder.com/180x180/f7f4ef/1a1a1a?text=Твой+рисунок'">
+
+        <h1>Соня, привет...</h1>
+        <div class="subtitle">✦ мой любимый котенок ✦</div>
+
+        <div class="card">
+            <h2>📍 План на завтра</h2>
+            <p>У меня есть для тебя маленькое приключение. Завтра встречаемся:</p>
+            <p class="highlight">17:00 · м. Домодедовская</p>
+            <p>На платформе (там, где всегда много людей и немного странно).</p>
+        </div>
+
+        <div class="card">
+            <h2>🍸 Куда мы идем?</h2>
+            <p>В бар <b>«Зангези»</b>. Говорят, там темно, уютно и очень атмосферно — как раз для нас с тобой.</p>
+        </div>
+
+        <button class="btn" id="magicBtn">Нажми, если согласна ✨</button>
+
+        <div class="bar-container">
+            <!-- Фото бара (замени bar.jpg на имя своего файла) -->
+            <img src="./место зангещи.jpg" alt="Бар Зангези" class="bar-photo" onerror="this.src='https://via.placeholder.com/600x250/1a1a1a/f7f4ef?text=Фото+бара+Зангези'">
+            <div class="bar-caption">бар Зангези</div>
+        </div>
+
+        <div class="dots">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+
+        <div class="love-text">
+            Люблю тебя, моя сонька. <br>
+            Ты — самое теплое и невероятное, что со мной случилось. <br>
+            До завтра, котенок 
+        </div>
+    </div>
+
+    <script>
+        const btn = document.getElementById('magicBtn');
+        let clicked = false;
+
+        btn.addEventListener('click', () => {
+            if (!clicked) {
+                btn.textContent = 'Ура! Тогда до встречи в 17:00 на платформе! 🐾';
+                btn.style.backgroundColor = '#333';
+                clicked = true;
+                
+                // Маленький странный эффект: добавляем сердечки
+                for (let i = 0; i < 15; i++) {
+                    createHeart();
+                }
+            } else {
+                btn.textContent = 'Я тебя очень жду, любимая 💋';
+            }
+        });
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '🖤';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heart.style.pointerEvents = 'none';
+            heart.style.zIndex = '9999';
+            heart.style.transition = 'transform 3s ease-in, opacity 3s ease-in';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.style.transform = `translateY(-${window.innerHeight + 100}px) rotate(${Math.random() * 360}deg)`;
+                heart.style.opacity = '0';
+            }, 50);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
